@@ -22,7 +22,6 @@ function splitLines(el: HTMLElement) {
   if (el.dataset.split) return;
   el.dataset.split = '1';
   const text = el.textContent!.trim().replace(/\s+/g, ' ');
-  el.setAttribute('aria-label', text);
   el.innerHTML = text.split(' ').map((w) => `<span class="w" aria-hidden="true" style="display:inline-block">${w}</span>`).join(' ');
   const words = $('.w', el);
   const lines: HTMLElement[][] = [];
@@ -32,7 +31,7 @@ function splitLines(el: HTMLElement) {
     if (Math.abs(t - top) > 4) { lines.push([]); top = t; }
     lines[lines.length - 1].push(w);
   });
-  el.innerHTML = lines.map((l) => `<span class="line" aria-hidden="true"><span>${l.map((w) => w.textContent).join(' ')}</span></span>`).join('');
+  el.innerHTML = `<span class="sr-only">${text}</span>` + lines.map((l) => `<span class="line" aria-hidden="true"><span>${l.map((w) => w.textContent).join(' ')}</span></span>`).join('');
 }
 
 function boot() {
@@ -185,7 +184,8 @@ function cursor() {
   const c = document.querySelector<HTMLElement>('.cursor')!;
   const x = gsap.quickTo(c, 'x', { duration: 0.5, ease: 'power3' });
   const y = gsap.quickTo(c, 'y', { duration: 0.5, ease: 'power3' });
-  addEventListener('pointermove', (e) => { x(e.clientX); y(e.clientY); });
+  c.style.opacity = '0';
+  addEventListener('pointermove', (e) => { c.style.opacity = '1'; x(e.clientX); y(e.clientY); });
   document.addEventListener('pointerover', (e) => {
     const t = e.target as HTMLElement;
     c.classList.toggle('is-view', !!t.closest('[data-view]'));

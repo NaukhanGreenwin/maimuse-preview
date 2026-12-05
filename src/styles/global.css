@@ -158,9 +158,9 @@
   .ftr__top { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; flex-wrap: wrap; padding-bottom: clamp(60px, 8vw, 120px); border-bottom: 1px solid rgba(246, 243, 238, 0.14); }
   .ftr__big { font-family: var(--display); font-weight: 300; font-size: clamp(36px, 5vw, 84px); line-height: 1.02; letter-spacing: -0.03em; max-width: 17ch; text-wrap: balance; }
   .ftr__grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; padding: 56px 0; font-size: 15px; color: rgba(246, 243, 238, 0.82); }
-  .ftr__grid .lbl { color: rgba(246, 243, 238, 0.5); margin-bottom: 14px; }
+  .ftr__grid .lbl { color: rgba(246, 243, 238, 0.7); margin-bottom: 14px; }
   .ftr__logo { width: 120px; height: 120px; }
-  .ftr__base { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; font-size: 12px; letter-spacing: 0.06em; color: rgba(246, 243, 238, 0.5); padding-top: 28px; border-top: 1px solid rgba(246, 243, 238, 0.14); }
+  .ftr__base { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; font-size: 12px; letter-spacing: 0.06em; color: rgba(246, 243, 238, 0.7); padding-top: 28px; border-top: 1px solid rgba(246, 243, 238, 0.14); }
   @media (max-width: 760px) { .ftr__grid { grid-template-columns: 1fr 1fr; } }
 }
 
