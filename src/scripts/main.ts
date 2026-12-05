@@ -1,6 +1,5 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import Lenis from 'lenis';
 
 gsap.registerPlugin(ScrollTrigger);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -8,15 +7,11 @@ const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
 const $ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => Array.from(r.querySelectorAll<T>(s) as any) as T[];
 const EASE = 'expo.out';
 
-/* ---------- smooth scroll ---------- */
-let lenis: Lenis | null = null;
-if (!reduce && fine) {
-  lenis = new Lenis({ duration: 1.35, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
-  (window as any).__lenis = lenis;
-  lenis.on('scroll', ScrollTrigger.update);
-  gsap.ticker.add((t) => lenis!.raf(t * 1000));
-  gsap.ticker.lagSmoothing(0);
-}
+/* ---------- scroll: native (perf pass 2) ----------
+   Lenis was removed: native scrolling runs on the compositor thread, so the page keeps moving
+   even when the main thread is busy, and there is no 1.35 s input lag. */
+const lenis = { stop: () => { document.documentElement.style.overflow = 'hidden'; }, start: () => { document.documentElement.style.overflow = ''; } };
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 /* ---------- split text into straight-rising lines ---------- */
 function splitLines(el: HTMLElement) {
@@ -46,8 +41,8 @@ function boot() {
     hdr.classList.toggle('is-hidden', !menuOpen && y > last && y > 400);
     last = y;
   };
-  if (lenis) lenis.on('scroll', (l: any) => onScroll(l.scroll));
-  else addEventListener('scroll', () => onScroll(scrollY), { passive: true });
+  let hq = 0;
+  addEventListener('scroll', () => { if (!hq) hq = requestAnimationFrame(() => { hq = 0; onScroll(scrollY); }); }, { passive: true });
 
   /* mobile menu */
   const burger = document.querySelector<HTMLButtonElement>('[data-burger]')!;
@@ -157,7 +152,8 @@ function film() {
     const img = s.querySelector('img');
     const m = moves[i % moves.length];
     const t0 = i * D;
-    tl.set(s, { zIndex: i + 1 }, t0);
+    tl.set(s, { zIndex: i + 1, visibility: 'visible' }, t0);
+    if (i > 0) tl.set(slides[i - 1], { visibility: 'hidden' }, t0 + 1.7);
     if (i > 0) tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 1.6, ease: 'power2.inOut' }, t0);
     tl.fromTo(img, m.from, { ...m.to, duration: D + 1.6, ease: 'none' }, t0);
     tl.fromTo(bars[i], { scaleX: 0 }, { scaleX: 1, duration: D, ease: 'none' }, t0);
@@ -165,11 +161,12 @@ function film() {
     tl.call(() => { if (count) count.textContent = String(i + 1).padStart(2, '0'); caps.forEach((c, k) => c.toggleAttribute('hidden', k !== i)); }, undefined, t0 + 0.3);
   });
   // last slide fades back into first
-  tl.set(slides[0], { zIndex: slides.length + 1 }, slides.length * D);
+  tl.set(slides[0], { zIndex: slides.length + 1, visibility: 'visible' }, slides.length * D);
+  tl.set(slides[slides.length - 1], { visibility: 'hidden' }, slides.length * D + 1.7);
   tl.fromTo(slides[0], { opacity: 0 }, { opacity: 1, duration: 1.6, ease: 'power2.inOut', immediateRender: false }, slides.length * D);
   tl.set(slides.slice(1), { opacity: 0 }, slides.length * D + 1.6);
   tl.set(slides[0], { zIndex: 1 }, slides.length * D + 1.6);
-  ScrollTrigger.create({ trigger: f, start: 'top top', end: 'bottom top', onLeave: () => tl.pause(), onEnterBack: () => tl.resume() });
+  ScrollTrigger.create({ trigger: f, start: 'top top', end: 'bottom top', onLeave: () => { tl.pause(); f.style.visibility = 'hidden'; }, onEnterBack: () => { f.style.visibility = ''; tl.resume(); } });
   // scroll: depth parallax on copy, slight zoom out of the stage
   gsap.to(f.querySelector('.film__copy'), { yPercent: -40, opacity: 0, ease: 'none', scrollTrigger: { trigger: f, start: 'top top', end: 'bottom top', scrub: true } });
   gsap.to(f.querySelector('.film__stage'), { yPercent: 18, ease: 'none', scrollTrigger: { trigger: f, start: 'top top', end: 'bottom top', scrub: true } });
