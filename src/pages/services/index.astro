@@ -13,7 +13,7 @@ const base = import.meta.env.BASE_URL;
   <section class="svc-list wrap" aria-label="Services">
     {SERVICES.map((v, i) => (
       <a class="svc-card" href={`${base}services/${v.slug}/`} data-view>
-        <div class="frame zoom-hover svc-card__img"><Pic img={v.imgs[0]} sizes="(min-width: 900px) 30vw, 92vw" max={1920} /></div>
+        <div class="frame zoom-hover svc-card__img"><Pic img={v.imgs[0]} sizes="(min-width: 900px) 30vw, 92vw" /></div>
         <p class="lbl">{String(i + 1).padStart(2, '0')}</p>
         <h2 class="d3">{v.title}</h2>
         <p class="body">{v.short}</p>

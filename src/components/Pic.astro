@@ -7,7 +7,7 @@ const portraitish = !img.land || img.slug === 'materials';
 const all = [640, 960, 1280, 1920, 2560, 3840, ...(portraitish ? [] : [5120])].filter((w) => w <= max);
 const file = img.slug === 'maya-o' ? img.slug : `${img.slug}-f`;
 const src = (w: number, ext: string) => `${base}img/${file}-${w}.${ext}`;
-const avif = all.filter((w) => w <= 2560).map((w) => `${src(w, 'avif')} ${w}w`).join(', ');
+const avif = (img.slug === 'maya-o' ? all.filter((w) => w <= 2560) : all).map((w) => `${src(w, 'avif')} ${w}w`).join(', ');
 const webp = all.map((w) => `${src(w, 'webp')} ${w}w`).join(', ');
 ---
 <picture class={cls}>

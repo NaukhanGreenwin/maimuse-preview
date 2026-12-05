@@ -24,7 +24,7 @@ const single = p.gallery.length === 1;
       <p class="lbl fx-up">{p.type}, {p.year}</p>
       <h1 class="d1 reveal-lines">{p.title}</h1>
     </div>
-    <div class="case-split__img frame fx-wipe" data-zoom><Pic img={p.hero} sizes="(min-width: 900px) 38vw, 92vw" eager max={1920} /></div>
+    <div class="case-split__img frame fx-wipe" data-zoom><Pic img={p.hero} sizes="(min-width: 900px) 38vw, 92vw" eager /></div>
   </section>
   )}
 
@@ -89,7 +89,7 @@ const single = p.gallery.length === 1;
     <div class="rule"></div>
     <div class="case-next2__row">
       <div><p class="lbl">Next project</p><p class="d2">{next.title}</p></div>
-      <div class="case-next2__img frame zoom-hover"><Pic img={next.cover} sizes="(min-width: 900px) 24vw, 60vw" max={1280} /></div>
+      <div class="case-next2__img frame zoom-hover"><Pic img={next.cover} sizes="(min-width: 900px) 24vw, 60vw" /></div>
     </div>
   </a>
   )}

@@ -34,7 +34,7 @@ const rel = PROJECTS.filter((p) => v.projects.includes(p.slug));
       <div class="svc-rel__grid">
         {rel.map((p) => (
           <a class="svc-card" href={`${base}portfolio/${p.slug}/`} data-view>
-            <div class="frame zoom-hover svc-card__img"><Pic img={p.cover} sizes="(min-width: 900px) 30vw, 92vw" max={1920} /></div>
+            <div class="frame zoom-hover svc-card__img"><Pic img={p.cover} sizes="(min-width: 900px) 30vw, 92vw" /></div>
             <p class="lbl">{p.type}, {p.year}</p><h2 class="d3">{p.title}</h2>
           </a>
         ))}

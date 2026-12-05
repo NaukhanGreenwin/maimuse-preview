@@ -14,7 +14,7 @@ const fmt = (d: string) => new Date(d + 'T12:00:00').toLocaleDateString('en-CA',
   <section class="jr wrap">
     {JOURNAL.map((j) => (
       <article class="jr__item">
-        <div class="frame jr__img fx-clip"><Pic img={j.img} sizes="(min-width: 900px) 34vw, 92vw" max={1920} /></div>
+        <div class="frame jr__img fx-clip"><Pic img={j.img} sizes="(min-width: 900px) 34vw, 92vw" /></div>
         <div class="jr__txt">
           <p class="lbl">{fmt(j.date)} · {j.by}</p>
           <h2 class="d3">{j.title}</h2>
