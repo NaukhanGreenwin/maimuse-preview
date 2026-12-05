@@ -10,7 +10,7 @@ const EASE = 'expo.out';
 
 /* ---------- smooth scroll ---------- */
 let lenis: Lenis | null = null;
-if (!reduce) {
+if (!reduce && fine) {
   lenis = new Lenis({ duration: 1.35, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
   (window as any).__lenis = lenis;
   lenis.on('scroll', ScrollTrigger.update);
@@ -73,7 +73,7 @@ function boot() {
   ScrollTrigger.batch('.fx-up', { start: 'top 90%', once: true, onEnter: (b) => gsap.to(b, { opacity: 1, y: 0, duration: 1.4, ease: EASE, stagger: 0.12, overwrite: true }) });
 
   /* soft clip reveals */
-  $('.fx-clip').forEach((el) => gsap.to(el, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'none', scrollTrigger: { trigger: el, start: 'top 95%', end: 'top 35%', scrub: 1 } }));
+  $('.fx-clip').forEach((el) => gsap.to(el, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 92%', once: true } }));
   $('.fx-wipe').forEach((el) => gsap.to(el, { clipPath: 'inset(0 0 0% 0)', duration: 1.8, ease: 'expo.inOut', scrollTrigger: { trigger: el, start: 'top 85%' } }));
 
   /* scroll-scrubbed zooms + parallax */
@@ -124,9 +124,10 @@ function boot() {
   $('.marquee__track').forEach((t) => {
     t.innerHTML += t.innerHTML;
     const loop = gsap.to(t, { xPercent: -50, duration: 38, ease: 'none', repeat: -1 });
-    ScrollTrigger.create({ trigger: t, start: 'top bottom', end: 'bottom top', onUpdate: (s) => { const v = Math.min(4, 1 + Math.abs(s.getVelocity()) / 600); gsap.to(loop, { timeScale: v * (s.direction || 1), duration: 0.3, overwrite: true }); gsap.to(loop, { timeScale: s.direction || 1, duration: 1.2, delay: 0.3 }); } });
+    ScrollTrigger.create({ trigger: t, start: 'top bottom', end: 'bottom top', onToggle: (s) => (s.isActive ? loop.play() : loop.pause()), onUpdate: (s) => { const v = Math.min(4, 1 + Math.abs(s.getVelocity()) / 600); gsap.to(loop, { timeScale: v * (s.direction || 1), duration: 0.3, overwrite: true }); gsap.to(loop, { timeScale: s.direction || 1, duration: 1.2, delay: 0.3 }); } });
   });
 
+  document.addEventListener('visibilitychange', () => (document.hidden ? gsap.ticker.sleep() : gsap.ticker.wake()));
   film();
   cursor();
   magnetic();
