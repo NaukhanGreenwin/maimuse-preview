@@ -12,6 +12,7 @@ const EASE = 'expo.out';
 let lenis: Lenis | null = null;
 if (!reduce) {
   lenis = new Lenis({ duration: 1.35, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
+  (window as any).__lenis = lenis;
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add((t) => lenis!.raf(t * 1000));
   gsap.ticker.lagSmoothing(0);
@@ -86,7 +87,9 @@ function boot() {
   });
   $('[data-parallax]').forEach((el) => {
     const amt = parseFloat(el.dataset.parallax || '0.15');
-    gsap.fromTo(el, { yPercent: amt * 100 }, { yPercent: -amt * 100, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } });
+    // move the image INSIDE its clipped frame only: the frame never leaves its grid cell, so it can't cover text
+    const img = el.querySelector('img');
+    if (img) gsap.fromTo(img, { yPercent: amt * 50, scale: 1 + amt * 1.2 }, { yPercent: -amt * 50, scale: 1 + amt * 1.2, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } });
   });
   $('.rule').forEach((el) => gsap.fromTo(el, { scaleX: 0 }, { scaleX: 1, duration: 1.8, ease: 'expo.inOut', scrollTrigger: { trigger: el, start: 'top 92%' } }));
 

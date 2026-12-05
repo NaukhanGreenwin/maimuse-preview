@@ -1,0 +1,49 @@
+---
+import Base from '../../layouts/Base.astro';
+import Pic from '../../components/Pic.astro';
+import { SERVICES, PROJECTS } from '../../data/site';
+export function getStaticPaths() {
+  return SERVICES.map((v, i) => ({ params: { slug: v.slug }, props: { v, next: SERVICES[(i + 1) % SERVICES.length] } }));
+}
+const { v, next } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const rel = PROJECTS.filter((p) => v.projects.includes(p.slug));
+---
+<Base title={v.title} page="services" description={v.lede}>
+  <section class="case-split wrap">
+    <div class="case-split__txt">
+      <p class="lbl fx-up">Service</p>
+      <h1 class="d1 reveal-lines">{v.title}</h1>
+      <p class="lead fx-up">{v.lede}</p>
+    </div>
+    <div class="case-split__img frame fx-wipe"><Pic img={v.imgs[0]} sizes="(min-width: 900px) 38vw, 92vw" eager /></div>
+  </section>
+  <section class="case-intro wrap">
+    <div class="case-facts fx-up"><p class="lbl">What's included</p><ul class="mats">{v.items.map((it) => <li>{it}</li>)}</ul></div>
+    <div class="case-story">{v.body.map((b) => <p class="body fx-up">{b}</p>)}{v.note && <p class="case-note fx-up">{v.note}</p>}</div>
+  </section>
+  {v.imgs.length > 1 && (
+    <section class="svc-gal wrap">
+      {v.imgs.slice(1).map((g) => <div class={`frame fx-clip ${g.land ? 'is-land' : 'is-port'}`}><Pic img={g} sizes="(min-width: 900px) 44vw, 92vw" /></div>)}
+    </section>
+  )}
+  {rel.length > 0 && (
+    <section class="wrap svc-rel">
+      <div class="rule"></div>
+      <p class="lbl fx-up" style="margin-top:28px">Related projects</p>
+      <div class="svc-rel__grid">
+        {rel.map((p) => (
+          <a class="svc-card" href={`${base}portfolio/${p.slug}/`} data-view>
+            <div class="frame zoom-hover svc-card__img"><Pic img={p.cover} sizes="(min-width: 900px) 30vw, 92vw" max={1920} /></div>
+            <p class="lbl">{p.type}, {p.year}</p><h2 class="d3">{p.title}</h2>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+  <section class="cta wrap">
+    <p class="lbl">Next service</p>
+    <a class="d2 link" href={`${base}services/${next.slug}/`}>{next.title}</a>
+    <a class="btn magnetic" href={`${base}contact/`}><span>Start a project</span></a>
+  </section>
+</Base>

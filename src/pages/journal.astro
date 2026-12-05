@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import Pic from '../components/Pic.astro';
+import { JOURNAL } from '../data/site';
+const base = import.meta.env.BASE_URL;
+const fmt = (d: string) => new Date(d + 'T12:00:00').toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' });
+---
+<Base title="Journal" page="journal" description="Notes and inspiration from Mai Muse Designs, drawn from the studio's own Instagram posts.">
+  <section class="phead wrap">
+    <p class="lbl fx-up">Journal</p>
+    <h1 class="d1 reveal-lines">Notes from the studio</h1>
+    <p class="lead fx-up">Ideas and reveals from Mai Muse's own Instagram, each linked to the original post.</p>
+  </section>
+  <section class="jr wrap">
+    {JOURNAL.map((j) => (
+      <article class="jr__item">
+        <div class="frame jr__img fx-clip"><Pic img={j.img} sizes="(min-width: 900px) 34vw, 92vw" max={1920} /></div>
+        <div class="jr__txt">
+          <p class="lbl">{fmt(j.date)} · {j.by}</p>
+          <h2 class="d3">{j.title}</h2>
+          <p class="body">{j.text}</p>
+          <p class="jr__links">
+            <a class="link" href={j.url} target="_blank" rel="noopener">View on Instagram</a>
+            {j.project && <a class="link" href={`${base}portfolio/${j.project}/`}>See the project</a>}
+          </p>
+        </div>
+      </article>
+    ))}
+  </section>
+</Base>

@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Pic from '../../components/Pic.astro';
-import { PROJECTS } from '../../data/site';
+import { PROJECTS, FILTERS } from '../../data/site';
 const base = import.meta.env.BASE_URL;
 ---
 <Base title="Portfolio" page="portfolio" description="Selected interiors by Mai Muse Designs: Crown Dental in Stoney Creek, plus custom-home and renovation rooms across the GTA.">
@@ -10,9 +10,12 @@ const base = import.meta.env.BASE_URL;
     <h1 class="d1 reveal-lines">Selected work</h1>
     <p class="lead fx-up">Commercial and residential interiors, each designed around the people who use them.</p>
   </section>
-  <section class="pgrid wrap">
+  <div class="pfilter wrap" role="group" aria-label="Filter projects">
+    {FILTERS.map(([k, l], i) => <button class="pfilter__btn" data-filter={k} aria-pressed={i === 0 ? 'true' : 'false'}>{l}</button>)}
+  </div>
+  <section class="pgrid wrap" data-pgrid>
     {PROJECTS.map((p, i) => (
-      <a class={`pgrid__item pgrid__item--${i}`} href={`${base}portfolio/${p.slug}/`} data-view>
+      <a class={`pgrid__item pgrid__item--${i}`} data-tags={p.tags.join(' ')} href={`${base}portfolio/${p.slug}/`} data-view>
         <div class="frame fx-clip zoom-hover" data-zoom><Pic img={p.cover} sizes={i === 0 ? '(min-width: 900px) 92vw, 100vw' : '(min-width: 900px) 46vw, 92vw'} eager={i === 0} /></div>
         <div class="pgrid__meta fx-up">
           <h2 class="d3">{p.title}</h2>
@@ -22,3 +25,15 @@ const base = import.meta.env.BASE_URL;
     ))}
   </section>
 </Base>
+<script>
+  const btns = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  btns.forEach((b) => b.addEventListener('click', () => {
+    const f = b.dataset.filter!;
+    btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    document.querySelectorAll<HTMLElement>('[data-pgrid] .pgrid__item').forEach((it) => {
+      it.hidden = !(f === 'all' || (it.dataset.tags || '').split(' ').includes(f));
+    });
+    document.querySelector('[data-pgrid]')?.classList.toggle('is-filtered', f !== 'all');
+    (window as any).ScrollTrigger?.refresh?.();
+  }));
+</script>

@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import Pic from '../components/Pic.astro';
+import { PROCESS, IMG } from '../data/site';
+const base = import.meta.env.BASE_URL;
+const imgs = [IMG.materials, IMG.powder, IMG.shelves, IMG.reception, IMG.nook, IMG.lounge];
+---
+<Base title="Process" page="process" description="How Maya Soueileh of Mai Muse Designs works, from the first consultation to the final styling.">
+  <section class="phead wrap">
+    <p class="lbl fx-up">Process</p>
+    <h1 class="d1 reveal-lines">From consultation to final styling</h1>
+    <p class="lead fx-up">“A refined approach to guide our clients through the design process as simple as possible, while controlling quality, timing and cost.” That's how Mai Muse describes it.</p>
+  </section>
+  {PROCESS.map((s, i) => (
+    <section class={`chapter wrap ${i % 2 ? 'is-rev' : ''}`}>
+      <div class="chapter__img frame fx-clip"><Pic img={imgs[i]} sizes="(min-width: 900px) 52vw, 92vw" /></div>
+      <div class="chapter__txt">
+        <p class="chapter__no fx-up">Step {s.no}</p>
+        <h2 class="d2 reveal-lines">{s.title}</h2>
+        <p class="body fx-up">{s.text}</p>
+        {i === 2 && <p class="case-note fx-up">Shown: a 3D visualisation from the studio.</p>}
+      </div>
+    </section>
+  ))}
+  <section class="cta wrap">
+    <p class="d2 reveal-lines">Ready for the first conversation?</p>
+    <a class="btn magnetic fx-up" href={`${base}contact/`}><span>Book a consultation</span></a>
+  </section>
+</Base>

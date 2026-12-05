@@ -5,7 +5,8 @@ const { img, sizes = '100vw', class: cls = '', eager = false, imgClass = '', max
 const base = import.meta.env.BASE_URL;
 const portraitish = !img.land || img.slug === 'materials';
 const all = [640, 960, 1280, 1920, 2560, 3840, ...(portraitish ? [] : [5120])].filter((w) => w <= max);
-const src = (w: number, ext: string) => `${base}img/${img.slug}-${w}.${ext}`;
+const file = img.slug === 'maya-o' ? img.slug : `${img.slug}-f`;
+const src = (w: number, ext: string) => `${base}img/${file}-${w}.${ext}`;
 const avif = all.filter((w) => w <= 2560).map((w) => `${src(w, 'avif')} ${w}w`).join(', ');
 const webp = all.map((w) => `${src(w, 'webp')} ${w}w`).join(', ');
 ---

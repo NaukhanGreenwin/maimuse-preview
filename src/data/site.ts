@@ -31,6 +31,10 @@ export const IMG = {
   nook: P('dental-nook', 'Boucle daybed with a fur throw beside an LED-lit green wall at Crown Dental'),
   consult: P('dental-consult', 'Consultation room with a sculpted white desk, round stools and a green wall slot light at Crown Dental'),
   operatory: P('dental-operatory', 'Operatory with a halo pendant and white cabinetry at Crown Dental'),
+  operatory2: P('dental-operatory-2', 'Operatory with a halo pendant, round mirror and white millwork at Crown Dental'),
+  operatory3: P('dental-operatory-3', 'Treatment chair beside full-height white cabinetry at Crown Dental'),
+  sterilisation: P('dental-sterilisation', 'White lacquered cabinetry behind a black-framed glass door at Crown Dental'),
+  washroom: P('dental-washroom', 'Accessible washroom with an arched mirror and brushed fixtures at Crown Dental'),
   dining: { slug: 'dining', alt: 'Dining room framed by a wall of black-framed windows, with a linear chandelier and leather chairs', w: 1432, h: 1079, land: true },
   sconce: P('sconce', 'Brass and onyx wall sconce beside a round brass mirror in an ensuite', 1800),
   kitkat: P('kitkat-bath', 'Powder bath with Kit Kat tile, a round black mirror, matte black wall faucet and vessel sink', 1800),
@@ -43,6 +47,7 @@ export const IMG = {
 export const PROJECTS = [
   {
     slug: 'crown-dental',
+    tags: ['commercial', 'clinics'],
     title: 'Crown Dental',
     place: 'Stoney Creek, Ontario',
     year: '2026',
@@ -56,11 +61,12 @@ export const PROJECTS = [
       'Deep green walls ground the lounge and the consult room. Boucle barrel chairs, brass side tables and halo pendants keep every room soft, so each one feels closer to a hotel suite than a treatment room.',
     ],
     materials: ['Fluted oak', 'Curved solid surface', 'LED cove lighting', 'Boucle upholstery', 'Brushed brass', 'Deep green paint', 'Black-framed glazing'],
-    gallery: [IMG.desk, IMG.lounge, IMG.shelves, IMG.loungeGreen, IMG.corridor, IMG.nook, IMG.consult, IMG.operatory],
+    gallery: [IMG.desk, IMG.lounge, IMG.shelves, IMG.loungeGreen, IMG.corridor, IMG.nook, IMG.consult, IMG.operatory, IMG.operatory2, IMG.sterilisation, IMG.operatory3, IMG.washroom],
     credit: 'Design vision: Mai Muse Designs. Build: Dentetris.',
   },
   {
     slug: 'windowed-dining-room',
+    tags: ['residential', 'custom-homes', 'dining'],
     title: 'The Windowed Dining Room',
     place: 'Custom home',
     year: '2022',
@@ -78,6 +84,7 @@ export const PROJECTS = [
   },
   {
     slug: 'brass-onyx-ensuite',
+    tags: ['residential', 'baths'],
     title: 'Brass & Onyx Ensuite',
     place: 'Private residence',
     year: '2022',
@@ -95,6 +102,7 @@ export const PROJECTS = [
   },
   {
     slug: 'kit-kat-powder-bath',
+    tags: ['residential', 'baths', 'renovations'],
     title: 'Kit Kat Powder Bath',
     place: 'Private residence',
     year: '2023',
@@ -112,6 +120,7 @@ export const PROJECTS = [
   },
   {
     slug: 'petal-chandelier-nursery',
+    tags: ['residential', 'nurseries', 'lighting'],
     title: 'Petal Chandelier Nursery',
     place: 'Private residence',
     year: '2022',
@@ -162,3 +171,71 @@ export const CHAPTERS = [
 ];
 
 export const CLIENTS = ['Duka', 'The Village Bronte', 'Trubuild', 'Fenix Group of Companies', 'STS Homes', 'SQVIS'];
+
+export const FILTERS: [string, string][] = [['all', 'All'], ['residential', 'Residential'], ['commercial', 'Commercial'], ['baths', 'Baths'], ['nurseries', 'Nurseries'], ['dining', 'Dining']];
+
+export const SERVICES = [
+  {
+    slug: 'residential-interior-design', title: 'Residential interior design', short: 'Full design service for the home',
+    lede: 'Luxury home full design service, from the floor plan to the last accessory, led by Maya from first meeting to final styling.',
+    body: ['Mai Muse Designs focuses on style, originality and function, with attention to details, layouts and finishes no matter the type of project.', 'Maya plans the space, draws it, selects every material and finish, and stays on the project until the room is styled and lived in.'],
+    items: ['Space planning', 'Technical drawings', 'Material & colour selection', 'Lighting', 'Home decor & accessories'],
+    imgs: [IMG.sconce, IMG.nursery, IMG.kitkat], projects: ['brass-onyx-ensuite', 'petal-chandelier-nursery', 'kit-kat-powder-bath'],
+  },
+  {
+    slug: 'custom-homes', title: 'Custom homes & new builds', short: 'Interiors for custom homes, alongside the builder',
+    lede: 'Custom-home interiors across Oakville and the GTA, drawn and specified so builders and trades can work straight from the set.',
+    body: ['“Experience luxury living at its finest with this custom home designed by Mai Muse Designs. From start to finish, every detail was carefully crafted.” (Mai Muse on Instagram)', 'Maya has worked with builders and developers including Duka, The Village Bronte, Trubuild, Fenix Group of Companies, STS Homes and SQVIS.'],
+    items: ['Technical drawings for trades', 'Custom millwork & vanities', 'Hardware & finishes', 'Lighting plans', 'Site coordination'],
+    imgs: [IMG.dining, IMG.sconce], projects: ['windowed-dining-room', 'brass-onyx-ensuite'],
+  },
+  {
+    slug: 'renovations', title: 'Renovations', short: 'Redesigns that manage every detail',
+    lede: 'Managing every detail of your renovation or redesign, and optimising layouts for beauty and efficiency.',
+    body: ['Her own words: “Creating timeless, functional designs tailored to your needs. Managing every detail of your renovation or redesign. Optimizing layouts for beauty and efficiency.”', 'Small rooms get the same care as whole floors: in the Kit Kat powder bath, one tile carries the whole design.'],
+    items: ['Layout optimisation', 'Material & finish selection', 'Custom vanities', 'Project management', 'Budget-conscious solutions'],
+    imgs: [IMG.kitkat, IMG.materials], projects: ['kit-kat-powder-bath'],
+  },
+  {
+    slug: 'commercial-interiors', title: 'Commercial interiors', short: 'Clinics and workplaces that feel warm',
+    lede: 'Commercial spaces that move away from cold, clinical environments into something warm, refined and intentional.',
+    body: ['At Crown Dental in Stoney Creek, Mai Muse led the design vision and Dentetris delivered the build: reception, lounge, consult room and operatories.', 'Deep green walls, boucle, brass and soft cove lighting make a clinic feel closer to a hotel suite than a treatment room.'],
+    items: ['Space planning for clinics', 'Reception & lounge design', 'Lighting & millwork', 'Finishes for heavy use', 'Builder coordination'],
+    imgs: [IMG.reception, IMG.loungeGreen, IMG.consult, IMG.operatory2], projects: ['crown-dental'],
+  },
+  {
+    slug: 'furnishing-styling', title: 'Furnishing, styling & sourcing', short: 'Furniture sourcing, decor and the final styling',
+    lede: 'Furniture sourcing, decor and accessories that finish the room, coordinated through delivery and installation.',
+    body: ['Selecting the perfect materials, finishes and furnishings, and ensuring a seamless and stress-free design experience (from her own service list).', 'Statement lighting is treated like jewellery: a seven-tier petal chandelier in a nursery, a brass and onyx sconce in an ensuite.'],
+    items: ['Furniture sourcing', 'Home decor & accessories', 'Statement lighting', 'Delivery & installation coordination', 'Final styling'],
+    imgs: [IMG.nursery, IMG.lounge], projects: ['petal-chandelier-nursery', 'crown-dental'],
+  },
+  {
+    slug: '3d-visualisation', title: '3D visualisation', short: 'See the room before anything is ordered',
+    lede: 'Realistic 3D and 2D drawings, so you can see the room and decide with confidence before anything is ordered.',
+    body: ['“Empowering our clients with detailed drawings to envision their dream space.” (Mai Muse on Instagram)', 'Maya works in AutoCAD and SketchUp, pairing visuals with curated sample boards of wood, tile and fabric.'],
+    items: ['3D renderings', '2D plans & elevations', 'Sample boards', 'Material & colour studies'],
+    imgs: [IMG.powder, IMG.materials], projects: [], note: 'The powder room shown is a 3D visualisation from the studio, not a photograph of built work.',
+  },
+];
+
+export const PROCESS = [
+  { no: '01', title: 'Consultation', text: 'A first conversation about how you live or work, what the space needs to do, timing and budget. Mai Muse offers budget-conscious solutions as well as full luxury service.' },
+  { no: '02', title: 'Space planning & drawings', text: 'Maya measures, studies the flow and draws the floor plan and technical sets that builders and trades work from.' },
+  { no: '03', title: 'Visuals & selections', text: 'Realistic 3D drawings and curated sample boards turn finishes, colours and textures into clear decisions.' },
+  { no: '04', title: 'Details', text: 'Custom millwork, vanities, hardware and lighting are designed for the room rather than picked from a catalogue.' },
+  { no: '05', title: 'Project management', text: 'Maya coordinates trades, orders and deliveries, controlling quality, timing and cost along the way.' },
+  { no: '06', title: 'Final styling', text: 'Furniture, decor and accessories go in, and the room is styled so it is ready to live in on reveal day.' },
+];
+
+export const JOURNAL = [
+  { date: '2026-04-22', title: 'This doesn’t look like a dental clinic', by: 'Dentetris, with @maimusedesign', url: 'https://www.instagram.com/dentetris/reel/DXclww8Au8x/', text: 'A space designed and built to shift the experience, moving away from cold, clinical environments into something warm, refined and intentional. Mai Muse led the design vision behind the space.', img: IMG.lounge, project: 'crown-dental' },
+  { date: '2025-01-17', title: 'How we bring your vision to life', by: '@maimusedesign', url: 'https://www.instagram.com/maimusedesign/p/DE773idJS3B/', text: 'Creating timeless, functional designs tailored to your needs, managing every detail of your renovation or redesign, optimising layouts, and selecting the perfect materials, finishes and furnishings.', img: IMG.materials },
+  { date: '2024-07-17', title: 'Transform your foyer with a chandelier', by: '@maimusedesign', url: 'https://www.instagram.com/maimusedesign/reel/C9i8FDwtxhH/', text: 'A chandelier in your foyer isn’t just a light fixture. It’s a statement piece that sets the tone for the entire home.', img: IMG.nursery },
+  { date: '2024-01-26', title: 'Detailed drawings to envision the space', by: '@maimusedesign', url: 'https://www.instagram.com/maimusedesign/p/C2lIzcBLenT/', text: 'Empowering clients with detailed drawings to envision their dream space. A 3D visualisation of a powder room with a black marble vanity and brass ring mirror.', img: IMG.powder },
+  { date: '2023-01-11', title: 'Kit Kat tiles for a petite vanity', by: '@maimusedesign', url: 'https://www.instagram.com/maimusedesign/p/CnSM86KJP7a/', text: 'The minimalist style of the Kit Kat tiles creates a visually striking setting for the petite vanity in our client’s bathroom.', img: IMG.kitkat, project: 'kit-kat-powder-bath' },
+  { date: '2022-11-15', title: 'A glamorous nursery', by: '@maimusedesign', url: 'https://www.instagram.com/maimusedesign/p/Ck_S1EqrEC3/', text: 'Who says a child’s room can’t be glamorous? Seven tiers of frosted hanging petals.', img: IMG.nursery, project: 'petal-chandelier-nursery' },
+  { date: '2022-07-12', title: 'Reveal day: the master ensuite', by: '@maimusedesign', url: 'https://www.instagram.com/maimusedesign/reel/Cf67k2JlqEM/', text: 'We finally see it all come to life. The master en-suite design is complete and ready for our client to enjoy.', img: IMG.sconce },
+  { date: '2022-06-22', title: 'Brass and onyx', by: '@maimusedesign', url: 'https://www.instagram.com/maimusedesign/p/CfHm9pXJXb_/', text: 'A modern sconce on the bathroom wall, in brass and onyx.', img: IMG.sconce, project: 'brass-onyx-ensuite' },
+  { date: '2022-03-18', title: 'Layers is an art form', by: '@maimusedesign', url: 'https://www.instagram.com/maimusedesign/p/CbQ6KlOLjqx/', text: 'In a picturesque, windowed room like this, taking a modern and sleek approach to designing a dining room is a no-brainer.', img: IMG.dining, project: 'windowed-dining-room' },
+];

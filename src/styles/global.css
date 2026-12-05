@@ -103,7 +103,7 @@
   /* cursor */
   .cursor { position: fixed; left: 0; top: 0; z-index: 160; pointer-events: none; display: none; }
   @media (hover: hover) and (pointer: fine) { html.js .cursor { display: block; } }
-  .cursor__dot { position: absolute; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--char); transition: transform 0.5s var(--ease), background 0.4s, opacity 0.4s; }
+  .cursor__dot { display: none; position: absolute; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--char); transition: transform 0.5s var(--ease), background 0.4s, opacity 0.4s; }
   .cursor__label { position: absolute; width: 96px; height: 96px; margin: -48px 0 0 -48px; border-radius: 50%; background: rgba(246, 243, 238, 0.92); color: var(--char); display: grid; place-items: center; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; font-weight: 500; transform: scale(0); transition: transform 0.6s var(--ease); backdrop-filter: blur(6px); }
   .cursor.is-view .cursor__label { transform: scale(1); }
   .cursor.is-view .cursor__dot { opacity: 0; }
@@ -121,11 +121,11 @@
   .film { position: relative; height: 100svh; min-height: 560px; overflow: hidden; background: var(--char); color: var(--ivory); }
   .film__slide { position: absolute; inset: 0; opacity: 0; }
   .film__slide:first-child { opacity: 1; }
-  .film__slide picture, .film__slide img { width: 100%; height: 100%; object-fit: cover; }
+  .film__slide picture, .film__slide img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); }
   .film__slide img { transform: scale(1.12); will-change: transform; }
-  .film::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(43, 39, 36, 0.42) 0%, rgba(43, 39, 36, 0.08) 38%, rgba(43, 39, 36, 0.55) 100%); pointer-events: none; }
+  .film::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(28, 25, 23, 0.45) 0%, rgba(28, 25, 23, 0.05) 30%, rgba(28, 25, 23, 0.25) 55%, rgba(28, 25, 23, 0.78) 100%), radial-gradient(120% 70% at 0% 100%, rgba(28, 25, 23, 0.55), rgba(28, 25, 23, 0) 60%); pointer-events: none; z-index: 1; }
   .film__copy { position: absolute; z-index: 2; left: var(--pad); right: var(--pad); bottom: clamp(28px, 6vh, 72px); display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 32px; }
-  .film__title { font-family: var(--display); font-weight: 300; }
+  .film__title { font-family: var(--display); font-weight: 500; text-shadow: 0 2px 30px rgba(20, 18, 16, 0.35); }
   .film__meta { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; text-align: right; }
   .film__count { font-size: 12px; letter-spacing: 0.24em; font-variant-numeric: tabular-nums; }
   .film__bars { display: flex; gap: 6px; }

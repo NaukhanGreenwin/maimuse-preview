@@ -4,10 +4,10 @@ import Pic from '../components/Pic.astro';
 import { IMG, PROJECTS, CHAPTERS, CLIENTS, SITE } from '../data/site';
 const base = import.meta.env.BASE_URL;
 const filmSlides = [
-  { img: IMG.reception, cap: 'Crown Dental, Stoney Creek' },
-  { img: IMG.dining, cap: 'The Windowed Dining Room' },
-  { img: IMG.lounge, cap: 'Crown Dental, the lounge' },
-  { img: IMG.shelves, cap: 'Crown Dental, backlit oak niches' },
+  { img: IMG.reception, cap: 'Crown Dental, Stoney Creek: arches, fluted oak and LED coves', pos: '50% 55%' },
+  { img: IMG.sconce, cap: 'Brass & Onyx Ensuite', pos: '50% 40%' },
+  { img: IMG.loungeGreen, cap: 'Crown Dental, the green lounge', pos: '50% 62%' },
+  { img: IMG.kitkat, cap: 'Kit Kat Powder Bath', pos: '50% 45%' },
 ];
 const crown = PROJECTS[0];
 const residential = PROJECTS.slice(1);
@@ -16,7 +16,7 @@ const residential = PROJECTS.slice(1);
   <section class="film" data-film aria-label="Selected work">
     <div class="film__stage" style="position:absolute;inset:0">
       {filmSlides.map((s, i) => (
-        <div class="film__slide"><Pic img={s.img} eager={i === 0} sizes="100vw" /></div>
+        <div class="film__slide" style={`--pos:${s.pos}`}><Pic img={s.img} eager={i === 0} sizes="100vw" /></div>
       ))}
     </div>
     <div class="film__copy">
@@ -60,6 +60,10 @@ const residential = PROJECTS.slice(1);
       <p class="body fx-up">That’s how the builder, Dentetris, described Crown Dental, where Mai Muse led the design vision. Deep green walls, boucle and brass make a clinical space feel warm, refined and intentional.</p>
     </div>
     <div class="duo__b frame fx-clip" data-parallax="0.12"><Pic img={IMG.consult} sizes="(min-width: 900px) 28vw, 70vw" /></div>
+  </section>
+
+  <section class="home-strip wrap" aria-label="Crown Dental gallery">
+    {[IMG.operatory2, IMG.nook, IMG.corridor, IMG.shelves].map((g) => <a class="frame fx-clip zoom-hover" href={`${base}portfolio/crown-dental/`} data-view><Pic img={g} sizes="(min-width: 900px) 25vw, 46vw" max={1920} /></a>)}
   </section>
 
   <section class="marquee" aria-label="Services">
@@ -113,7 +117,7 @@ const residential = PROJECTS.slice(1);
     <a class="btn magnetic fx-up" href={`${base}services/`}><span>Explore services</span></a>
   </section>
 
-  <section class="full frame" data-zoomout aria-hidden="true"><Pic img={IMG.dining} sizes="100vw" /></section>
+  <section class="full frame" data-zoomout aria-hidden="true"><Pic img={IMG.desk} sizes="100vw" /></section>
 
   <section class="clients wrap" aria-labelledby="cl-h">
     <p id="cl-h" class="lbl fx-up">Selected clients and builder partners</p>
