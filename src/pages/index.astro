@@ -17,7 +17,7 @@ const residential = PROJECTS.slice(1);
   <section class="film" data-film aria-label="Selected work">
     <div class="film__stage" style="position:absolute;inset:0">
       {filmSlides.map((s, i) => (
-        <div class="film__slide" style={`--pos:${s.pos}`}><Pic img={s.img} eager={i === 0} sizes="100vw" /></div>
+        <div class="film__slide" style={`--pos:${s.pos}`}><Pic img={s.img} eager={i === 0} sizes="(max-aspect-ratio: 1/1) 190vh, 100vw" /></div>
       ))}
     </div>
     <div class="film__copy">
