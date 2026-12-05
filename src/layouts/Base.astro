@@ -1,0 +1,132 @@
+---
+import '../styles/global.css';
+import { SITE, PROJECTS } from '../data/site';
+interface Props { title?: string; description?: string; page?: string; ogSlug?: string }
+const { title, description = 'Mai Muse Designs is an Oakville interior design studio led by Principal Designer Maya Soueileh: custom homes, renovations and commercial interiors across Oakville, Burlington and the GTA.', page = '', ogSlug = 'dental-reception' } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const full = title ? `${title} | Mai Muse Designs` : 'Mai Muse Designs | Interior Design Studio, Oakville';
+const site = 'https://naukhangreenwin.github.io';
+const url = new URL(Astro.url.pathname, site).href;
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': ['InteriorDesigner', 'LocalBusiness'],
+      '@id': `${site}${base}#studio`,
+      name: SITE.name,
+      slogan: 'Personalized Designs, Perfected Spaces',
+      url: `${site}${base}`,
+      image: `${site}${base}img/dental-reception-1920.webp`,
+      logo: `${site}${base}brand/mai-muse-logo-512.png`,
+      telephone: SITE.phone,
+      email: SITE.email,
+      foundingDate: SITE.founded,
+      address: { '@type': 'PostalAddress', streetAddress: SITE.street, addressLocality: SITE.city, addressRegion: SITE.region, postalCode: SITE.postal, addressCountry: 'CA' },
+      areaServed: SITE.areas.map((a) => ({ '@type': 'City', name: a })),
+      sameAs: [SITE.instagram, SITE.facebook],
+      founder: { '@id': `${site}${base}#maya` },
+    },
+    {
+      '@type': 'Person',
+      '@id': `${site}${base}#maya`,
+      name: 'Maya Soueileh',
+      jobTitle: 'Principal Designer & Owner',
+      worksFor: { '@id': `${site}${base}#studio` },
+      alumniOf: { '@type': 'CollegeOrUniversity', name: 'Sheridan College' },
+      image: `${site}${base}img/maya-1280.jpg`,
+      sameAs: [SITE.linkedin, SITE.instagram],
+    },
+  ],
+};
+const nav = [
+  ['portfolio/', 'Portfolio'],
+  ['services/', 'Services'],
+  ['about/', 'About'],
+  ['contact/', 'Contact'],
+];
+---
+<!doctype html>
+<html lang="en-CA" data-page={page}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{full}</title>
+  <meta name="description" content={description} />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <link rel="canonical" href={url} />
+  <meta name="theme-color" content="#F6F3EE" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={full} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={url} />
+  <meta property="og:image" content={`${site}${base}og.jpg`} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+  <link rel="icon" href={`${base}favicon-32.png`} sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`} />
+  <link rel="manifest" href={`${base}site.webmanifest`} />
+  <link rel="preload" href={`${base}fonts/gs-300.woff2`} as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href={`${base}fonts/it-latin.woff2`} as="font" type="font/woff2" crossorigin />
+  <style is:inline set:html={`@font-face{font-family:'General Sans';src:url(${base}fonts/gs-300.woff2) format('woff2');font-weight:300;font-display:swap}@font-face{font-family:'General Sans';src:url(${base}fonts/gs-400.woff2) format('woff2');font-weight:400;font-display:swap}@font-face{font-family:'General Sans';src:url(${base}fonts/gs-500.woff2) format('woff2');font-weight:500;font-display:swap}@font-face{font-family:'Inter Tight';src:url(${base}fonts/it-latin.woff2) format('woff2');font-weight:300 600;font-display:swap}`} />
+  <script is:inline>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('mm-seen'))document.documentElement.classList.add('seen')}catch(e){}</script>
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="preloader" aria-hidden="true">
+    <div class="preloader__mark"><img src={`${base}brand/mai-muse-logo-dark.svg`} alt="" width="512" height="512" /></div>
+    <div class="preloader__bar"><span></span></div>
+  </div>
+  <div class="curtain" aria-hidden="true"></div>
+  <header class="hdr" data-hdr>
+    <a class="hdr__logo" href={base} aria-label="Mai Muse Designs, home">
+      <img src={`${base}brand/mai-muse-logo-dark.svg`} alt="" width="512" height="512" />
+    </a>
+    <nav class="hdr__nav" aria-label="Primary">
+      {nav.map(([h, l]) => <a href={`${base}${h}`} class="hdr__link" data-active={page === h.replace('/', '') ? 'true' : undefined}>{l}</a>)}
+    </nav>
+    <a class="hdr__cta magnetic" href={`${base}contact/`}><span>Start a project</span></a>
+    <button class="hdr__burger" aria-expanded="false" aria-controls="menu" data-burger><span></span><span></span><span class="sr-only">Menu</span></button>
+  </header>
+  <div class="menu" id="menu" data-menu hidden>
+    <nav aria-label="Mobile">
+      <a href={base}>Home</a>
+      {nav.map(([h, l]) => <a href={`${base}${h}`}>{l}</a>)}
+    </nav>
+    <p class="menu__meta"><a href={`tel:${SITE.tel}`}>{SITE.phone}</a><br /><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+  </div>
+  <div class="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__label">View</span></div>
+  <main id="main"><slot /></main>
+  <footer class="ftr">
+    <div class="ftr__top">
+      <p class="ftr__big reveal-lines">Let’s design the room you’ll never want to leave.</p>
+      <a class="btn btn--light magnetic" href={`${base}contact/`}><span>Start a project</span></a>
+    </div>
+    <div class="ftr__grid">
+      <div>
+        <img class="ftr__logo" src={`${base}brand/mai-muse-logo-white.svg`} alt="Mai Muse Designs" width="512" height="512" loading="lazy" />
+      </div>
+      <div>
+        <p class="lbl">Studio</p>
+        <p>{SITE.street}<br />{SITE.city}, {SITE.region} {SITE.postal}</p>
+      </div>
+      <div>
+        <p class="lbl">Contact</p>
+        <p><a href={`tel:${SITE.tel}`}>{SITE.phone}</a><br /><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+      </div>
+      <div>
+        <p class="lbl">Follow</p>
+        <p><a href={SITE.instagram} rel="noopener" target="_blank">Instagram</a><br /><a href={SITE.facebook} rel="noopener" target="_blank">Facebook</a></p>
+      </div>
+    </div>
+    <div class="ftr__base">
+      <p>Serving {SITE.areas.join(', ')}</p>
+      <p>© {new Date().getFullYear()} Mai Muse Designs. Design preview.</p>
+    </div>
+  </footer>
+  <svg class="grain" aria-hidden="true"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch" /></filter><rect width="100%" height="100%" filter="url(#g)" /></svg>
+  <script>import '../scripts/main.ts';</script>
+</body>
+</html>

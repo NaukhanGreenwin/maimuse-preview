@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import Pic from '../components/Pic.astro';
+import { IMG } from '../data/site';
+const base = import.meta.env.BASE_URL;
+const path = [
+  ['2008–2010', 'Interior Design, Sheridan College'],
+  ['2011', 'Founded Mai Muse Designs'],
+  ['2012–2015', 'Kitchen department head, Linen Chest'],
+  ['2015–2016', 'Interior design assistant to a lead designer'],
+  ['2016–2020', 'High-end home designer, Import Temptations'],
+  ['Today', 'Principal Designer & Owner, Mai Muse Designs'],
+];
+---
+<Base title="About" page="about" description="Meet Maya Soueileh, Principal Designer and Owner of Mai Muse Designs in Oakville, Ontario.">
+  <section class="about-hero">
+    <div class="about-hero__txt wrap">
+      <p class="lbl fx-up">About the studio</p>
+      <h1 class="d1 reveal-lines">Style, originality and function</h1>
+    </div>
+    <div class="about-hero__img frame fx-wipe" data-zoom><Pic img={IMG.maya} sizes="(min-width: 900px) 46vw, 100vw" eager /></div>
+  </section>
+
+  <section class="about-body wrap">
+    <p class="d3 reveal-lines">Mai Muse Designs believes good interiors change more than a room. They change how people feel inside it.</p>
+    <div class="about-cols">
+      <p class="body fx-up">The studio was founded in 2011 by Maya Soueileh, who studied interior design at Sheridan College. She has spent more than a decade on luxury residential design: custom homes, renovations and new builds across Oakville, Burlington and the GTA, plus commercial spaces such as Crown Dental in Stoney Creek.</p>
+      <p class="body fx-up">Maya stays hands-on from conception to completion. She listens first, then handles space planning, drawings, finishes, sourcing and project management herself, guiding clients through the process as simply as possible while keeping quality, timing and cost under control. She uses engaging colour, pattern and tailored detail to give every space its owner’s personality.</p>
+    </div>
+  </section>
+
+  <section class="quote wrap">
+    <p class="d2 reveal-lines">“I live for creating spaces that are as unique and stylish as the people who live in them.”</p>
+    <p class="lbl fx-up">Maya Soueileh</p>
+  </section>
+
+  <section class="path wrap" aria-labelledby="path-h">
+    <h2 id="path-h" class="lbl fx-up">Path</h2>
+    <ol class="path__list">
+      {path.map(([y, t]) => <li class="fx-up"><span class="path__y">{y}</span><span class="path__t">{t}</span></li>)}
+    </ol>
+  </section>
+
+  <section class="about-split wrap">
+    <div class="frame fx-clip" data-zoom><Pic img={IMG.materials} sizes="(min-width: 900px) 50vw, 92vw" /></div>
+    <div>
+      <p class="lbl fx-up">How Maya works</p>
+      <p class="d3 reveal-lines">Thoughtful, budget-conscious solutions and expert styling, for new builds and timeless renovations.</p>
+      <a class="btn magnetic fx-up" href={`${base}services/`}><span>See services</span></a>
+    </div>
+  </section>
+</Base>

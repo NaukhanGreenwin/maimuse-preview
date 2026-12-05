@@ -1,0 +1,125 @@
+---
+import Base from '../layouts/Base.astro';
+import Pic from '../components/Pic.astro';
+import { IMG, PROJECTS, CHAPTERS, CLIENTS, SITE } from '../data/site';
+const base = import.meta.env.BASE_URL;
+const filmSlides = [
+  { img: IMG.reception, cap: 'Crown Dental, Stoney Creek' },
+  { img: IMG.dining, cap: 'The Windowed Dining Room' },
+  { img: IMG.lounge, cap: 'Crown Dental, the lounge' },
+  { img: IMG.shelves, cap: 'Crown Dental, backlit oak niches' },
+];
+const crown = PROJECTS[0];
+const residential = PROJECTS.slice(1);
+---
+<Base page="">
+  <section class="film" data-film aria-label="Selected work">
+    <div class="film__stage" style="position:absolute;inset:0">
+      {filmSlides.map((s, i) => (
+        <div class="film__slide"><Pic img={s.img} eager={i === 0} sizes="100vw" /></div>
+      ))}
+    </div>
+    <div class="film__copy">
+      <h1 class="film__title d1">
+        <span class="line"><span>Personalized designs,</span></span>
+        <span class="line"><span>perfected spaces</span></span>
+      </h1>
+      <div class="film__meta">
+        <p class="film__count"><span>01</span> / {String(filmSlides.length).padStart(2, '0')}</p>
+        <div class="film__bars" aria-hidden="true">{filmSlides.map(() => <i><b></b></i>)}</div>
+        {filmSlides.map((s, i) => <p class="film__caption" data-cap hidden={i !== 0}>{s.cap}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="intro wrap">
+    <p class="lbl fx-up">Interior design studio, Oakville</p>
+    <p class="intro__text d3 reveal-lines">Mai Muse Designs creates interiors that change how people feel at home and at work. Every project is drawn, specified and managed by Principal Designer Maya Soueileh, from the first floor plan to the last sconce.</p>
+    <div class="intro__foot fx-up">
+      <a class="link" href={`${base}about/`}>Meet the studio</a>
+    </div>
+  </section>
+
+  <section class="expand" data-expand aria-label="Featured project">
+    <a class="expand__frame" href={`${base}portfolio/${crown.slug}/`} data-view>
+      <Pic img={crown.hero} sizes="100vw" />
+    </a>
+    <div class="expand__copy">
+      <p class="lbl lbl--light expand__cap">Featured project, {crown.year}</p>
+      <h2 class="d2 expand__cap">{crown.title}</h2>
+      <p class="expand__cap expand__lede">{crown.lede}</p>
+      <a class="btn btn--light magnetic expand__cap" href={`${base}portfolio/${crown.slug}/`}><span>View the project</span></a>
+    </div>
+  </section>
+
+  <section class="duo wrap">
+    <div class="duo__a frame fx-clip" data-zoom><Pic img={IMG.loungeGreen} sizes="(min-width: 900px) 40vw, 90vw" /></div>
+    <div class="duo__txt">
+      <p class="lbl fx-up">Commercial</p>
+      <p class="d3 reveal-lines">“This doesn’t look like a dental clinic, and that was the point.”</p>
+      <p class="body fx-up">That’s how the builder, Dentetris, described Crown Dental, where Mai Muse led the design vision. Deep green walls, boucle and brass make a clinical space feel warm, refined and intentional.</p>
+    </div>
+    <div class="duo__b frame fx-clip" data-parallax="0.12"><Pic img={IMG.consult} sizes="(min-width: 900px) 28vw, 70vw" /></div>
+  </section>
+
+  <section class="marquee" aria-label="Services">
+    <div class="marquee__track">
+      {['Space planning', 'Custom homes', 'Renovations', 'Millwork', 'Lighting', '3D visuals', 'Furniture sourcing', 'Project management'].map((s) => <span class="marquee__item">{s}</span>)}
+    </div>
+  </section>
+
+  <section class="res" aria-labelledby="res-h">
+    <div class="wrap res__head">
+      <h2 id="res-h" class="d2 reveal-lines">Residential</h2>
+      <p class="lead fx-up">Custom homes and renovations: rooms built around light, materials and the way you actually live.</p>
+    </div>
+    <div class="hgal">
+      <div class="hgal__track">
+        {residential.map((p) => (
+          <a class="hgal__card" href={`${base}portfolio/${p.slug}/`} data-view>
+            <div class="frame"><Pic img={p.cover} sizes="(min-width: 761px) 34vw, 78vw" /></div>
+            <p class="lbl" style="margin-top:22px">{p.type}, {p.year}</p>
+            <h3>{p.title}</h3>
+          </a>
+        ))}
+        <a class="hgal__card hgal__end" href={`${base}portfolio/`}>
+          <div class="frame hgal__endframe"><span class="d3">See the full portfolio</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="maya wrap" aria-labelledby="maya-h">
+    <div class="maya__img frame fx-wipe" data-zoom><Pic img={IMG.maya} sizes="(min-width: 900px) 42vw, 92vw" /></div>
+    <div class="maya__txt">
+      <p class="lbl fx-up">Principal Designer</p>
+      <h2 id="maya-h" class="d2 reveal-lines">Meet Maya</h2>
+      <p class="lead fx-up">Maya Soueileh founded Mai Muse Designs in 2011 after studying interior design at Sheridan College.</p>
+      <p class="body fx-up">She has spent more than a decade on luxury residential design and works hands-on from concept to completion: space planning, custom details, sourcing and project management. “I believe every project should tell a story.”</p>
+      <a class="link fx-up" href={`${base}about/`}>Read her story</a>
+    </div>
+  </section>
+
+  <section class="chap-teaser wrap" aria-labelledby="svc-h">
+    <div class="rule"></div>
+    <div class="chap-teaser__grid">
+      <h2 id="svc-h" class="d2 reveal-lines">From floor plan to final styling</h2>
+      <ol class="chap-teaser__list">
+        {CHAPTERS.map((c) => (
+          <li class="fx-up"><span class="chap-teaser__no">{c.no}</span><span class="chap-teaser__t">{c.title}</span><span class="chap-teaser__i">{c.items.join(', ')}</span></li>
+        ))}
+      </ol>
+    </div>
+    <a class="btn magnetic fx-up" href={`${base}services/`}><span>Explore services</span></a>
+  </section>
+
+  <section class="full frame" data-zoomout aria-hidden="true"><Pic img={IMG.dining} sizes="100vw" /></section>
+
+  <section class="clients wrap" aria-labelledby="cl-h">
+    <p id="cl-h" class="lbl fx-up">Selected clients and builder partners</p>
+    <ul class="clients__list">
+      {CLIENTS.map((c) => <li class="fx-up">{c}</li>)}
+    </ul>
+    <p class="clients__areas fx-up">Serving {SITE.areas.join(', ')}.</p>
+  </section>
+</Base>

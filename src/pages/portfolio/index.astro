@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import Pic from '../../components/Pic.astro';
+import { PROJECTS } from '../../data/site';
+const base = import.meta.env.BASE_URL;
+---
+<Base title="Portfolio" page="portfolio" description="Selected interiors by Mai Muse Designs: Crown Dental in Stoney Creek, plus custom-home and renovation rooms across the GTA.">
+  <section class="phead wrap">
+    <p class="lbl fx-up">Portfolio</p>
+    <h1 class="d1 reveal-lines">Selected work</h1>
+    <p class="lead fx-up">Commercial and residential interiors, each designed around the people who use them.</p>
+  </section>
+  <section class="pgrid wrap">
+    {PROJECTS.map((p, i) => (
+      <a class={`pgrid__item pgrid__item--${i}`} href={`${base}portfolio/${p.slug}/`} data-view>
+        <div class="frame fx-clip zoom-hover" data-zoom><Pic img={p.cover} sizes={i === 0 ? '(min-width: 900px) 92vw, 100vw' : '(min-width: 900px) 46vw, 92vw'} eager={i === 0} /></div>
+        <div class="pgrid__meta fx-up">
+          <h2 class="d3">{p.title}</h2>
+          <p class="lbl">{p.type}, {p.year}</p>
+        </div>
+      </a>
+    ))}
+  </section>
+</Base>

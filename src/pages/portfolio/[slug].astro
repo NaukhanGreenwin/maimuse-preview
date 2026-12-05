@@ -1,0 +1,96 @@
+---
+import Base from '../../layouts/Base.astro';
+import Pic from '../../components/Pic.astro';
+import { PROJECTS } from '../../data/site';
+export function getStaticPaths() {
+  return PROJECTS.map((p, i) => ({ params: { slug: p.slug }, props: { p, next: PROJECTS[(i + 1) % PROJECTS.length] } }));
+}
+const { p, next } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const single = p.gallery.length === 1;
+---
+<Base title={p.title} page="portfolio" description={`${p.title}: ${p.lede}`}>
+  {p.hero.land ? (
+  <section class="case-hero">
+    <div class="case-hero__img frame" data-zoomout><Pic img={p.hero} sizes="100vw" eager /></div>
+    <div class="case-hero__copy wrap">
+      <p class="lbl lbl--light fx-up">{p.type}, {p.year}</p>
+      <h1 class="d1 reveal-lines">{p.title}</h1>
+    </div>
+  </section>
+  ) : (
+  <section class="case-split wrap">
+    <div class="case-split__txt">
+      <p class="lbl fx-up">{p.type}, {p.year}</p>
+      <h1 class="d1 reveal-lines">{p.title}</h1>
+    </div>
+    <div class="case-split__img frame fx-wipe" data-zoom><Pic img={p.hero} sizes="(min-width: 900px) 38vw, 92vw" eager max={1920} /></div>
+  </section>
+  )}
+
+  <section class="case-intro wrap">
+    <dl class="case-facts fx-up">
+      <div><dt class="lbl">Location</dt><dd>{p.place}</dd></div>
+      <div><dt class="lbl">Type</dt><dd>{p.type}</dd></div>
+      <div><dt class="lbl">Year</dt><dd>{p.year}</dd></div>
+    </dl>
+    <div class="case-story">
+      <p class="d3 reveal-lines">{p.lede}</p>
+      {p.story.map((s) => <p class="body fx-up">{s}</p>)}
+      <p class="case-credit fx-up">{p.credit}</p>
+    </div>
+  </section>
+
+  <section class="case-mat wrap">
+    <div class="rule"></div>
+    <div class="case-mat__grid">
+      <div>
+        <p class="lbl fx-up">Palette</p>
+        <ul class="chips">
+          {p.palette.map((c) => <li class="chip fx-up"><span style={`background:${c}`}></span><code>{c.toUpperCase()}</code></li>)}
+        </ul>
+        <p class="case-note fx-up">Sampled from the project photography.</p>
+      </div>
+      <div>
+        <p class="lbl fx-up">Materials</p>
+        <ul class="mats">{p.materials.map((m) => <li class="fx-up">{m}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  {single ? (
+    <section class="case-detail wrap">
+      <button class="case-detail__main frame fx-wipe" data-zoomable data-view aria-label="Enlarge image"><Pic img={p.hero} sizes="(min-width: 900px) 60vw, 92vw" /></button>
+      <div class="case-detail__crops">
+        <div class="frame fx-clip crop crop--a" data-zoom><Pic img={p.hero} sizes="(min-width: 900px) 30vw, 46vw" /></div>
+        <div class="frame fx-clip crop crop--b" data-zoom><Pic img={p.hero} sizes="(min-width: 900px) 30vw, 46vw" /></div>
+      </div>
+    </section>
+  ) : (
+    <section class="case-gal wrap">
+      {p.gallery.map((g, i) => (
+        <button class={`case-gal__item frame fx-clip ${g.land ? 'is-land' : 'is-port'} g${i}`} data-zoomable data-view aria-label={`Enlarge: ${g.alt}`}>
+          <Pic img={g} sizes={g.land ? '(min-width: 900px) 90vw, 92vw' : '(min-width: 900px) 44vw, 92vw'} />
+        </button>
+      ))}
+    </section>
+  )}
+
+  {next.cover.land ? (
+  <a class="case-next" href={`${base}portfolio/${next.slug}/`} data-view>
+    <div class="case-next__img frame" data-zoom><Pic img={next.cover} sizes="100vw" /></div>
+    <div class="case-next__copy wrap">
+      <p class="lbl lbl--light">Next project</p>
+      <p class="d2">{next.title}</p>
+    </div>
+  </a>
+  ) : (
+  <a class="case-next2 wrap" href={`${base}portfolio/${next.slug}/`} data-view>
+    <div class="rule"></div>
+    <div class="case-next2__row">
+      <div><p class="lbl">Next project</p><p class="d2">{next.title}</p></div>
+      <div class="case-next2__img frame zoom-hover"><Pic img={next.cover} sizes="(min-width: 900px) 24vw, 60vw" max={1280} /></div>
+    </div>
+  </a>
+  )}
+</Base>

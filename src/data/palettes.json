@@ -1,0 +1,37 @@
+{
+ "crown-dental": [
+  "#cccfcf",
+  "#8d8472",
+  "#48463f",
+  "#c6baad",
+  "#b1ada5"
+ ],
+ "windowed-dining-room": [
+  "#dbdcdc",
+  "#bab5b2",
+  "#291c14",
+  "#c4c5c6",
+  "#f1f3f3"
+ ],
+ "brass-onyx-ensuite": [
+  "#dbd2cb",
+  "#b4ac9c",
+  "#ececeb",
+  "#c3bfb9",
+  "#7d6c51"
+ ],
+ "kit-kat-powder-bath": [
+  "#e5e3db",
+  "#aea798",
+  "#918977",
+  "#cbc4b6",
+  "#2b281f"
+ ],
+ "petal-chandelier-nursery": [
+  "#6c5e4a",
+  "#c9c4be",
+  "#bdb5ad",
+  "#e5e3de",
+  "#5e513b"
+ ]
+}

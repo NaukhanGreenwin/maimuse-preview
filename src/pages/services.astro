@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import Pic from '../components/Pic.astro';
+import { CHAPTERS, IMG } from '../data/site';
+const base = import.meta.env.BASE_URL;
+---
+<Base title="Services" page="services" description="Interior design services from Mai Muse Designs: space planning, technical drawings, 3D visuals, material selection, custom millwork, lighting, decor and project management.">
+  <section class="phead wrap">
+    <p class="lbl fx-up">Services</p>
+    <h1 class="d1 reveal-lines">One designer, start to finish</h1>
+    <p class="lead fx-up">New builds, custom homes, renovations and commercial spaces. Nine services in four chapters, all led by Maya.</p>
+  </section>
+  {CHAPTERS.map((c, i) => (
+    <section class={`chapter wrap ${i % 2 ? 'is-rev' : ''}`} aria-labelledby={`ch-${i}`}>
+      <div class="chapter__img frame fx-clip" data-zoom><Pic img={c.img} sizes="(min-width: 900px) 52vw, 92vw" /></div>
+      <div class="chapter__txt">
+        <p class="chapter__no fx-up">Chapter {c.no}</p>
+        <h2 id={`ch-${i}`} class="d2 reveal-lines">{c.title}</h2>
+        <p class="body fx-up">{c.text}</p>
+        <ul class="mats">{c.items.map((it) => <li class="fx-up">{it}</li>)}</ul>
+        {c.note && <p class="case-note fx-up">{c.note}</p>}
+      </div>
+    </section>
+  ))}
+  <section class="full frame" data-zoomout aria-hidden="true"><Pic img={IMG.corridor} sizes="100vw" /></section>
+  <section class="cta wrap">
+    <p class="d2 reveal-lines">Building, renovating or reimagining a space?</p>
+    <a class="btn magnetic fx-up" href={`${base}contact/`}><span>Start a project</span></a>
+  </section>
+</Base>

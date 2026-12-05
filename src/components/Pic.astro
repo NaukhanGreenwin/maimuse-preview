@@ -1,0 +1,16 @@
+---
+import type { Img } from '../data/site';
+interface Props { img: Img; sizes?: string; class?: string; eager?: boolean; imgClass?: string; max?: number }
+const { img, sizes = '100vw', class: cls = '', eager = false, imgClass = '', max = 5120 } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const portraitish = !img.land || img.slug === 'materials';
+const all = [640, 960, 1280, 1920, 2560, 3840, ...(portraitish ? [] : [5120])].filter((w) => w <= max);
+const src = (w: number, ext: string) => `${base}img/${img.slug}-${w}.${ext}`;
+const avif = all.filter((w) => w <= 2560).map((w) => `${src(w, 'avif')} ${w}w`).join(', ');
+const webp = all.map((w) => `${src(w, 'webp')} ${w}w`).join(', ');
+---
+<picture class={cls}>
+  <source type="image/avif" srcset={avif} sizes={sizes} />
+  <source type="image/webp" srcset={webp} sizes={sizes} />
+  <img src={src(1280, 'jpg')} alt={img.alt} width={img.w} height={img.h} loading={eager ? 'eager' : 'lazy'} decoding={eager ? 'sync' : 'async'} fetchpriority={eager ? 'high' : 'auto'} class={imgClass} />
+</picture>

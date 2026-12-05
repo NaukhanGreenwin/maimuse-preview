@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import Pic from '../components/Pic.astro';
+import { IMG, SITE } from '../data/site';
+---
+<Base title="Contact" page="contact" description="Contact Mai Muse Designs in Oakville: +1 647-969-6292, info@maimuse.ca, 419 Rockwell Common.">
+  <section class="contact wrap">
+    <div class="contact__txt">
+      <p class="lbl fx-up">Contact</p>
+      <h1 class="d1 reveal-lines">Let’s talk about your space</h1>
+      <p class="lead fx-up">Tell Maya about your new build, renovation or commercial project. Calls and emails are answered by the studio.</p>
+      <dl class="contact__list">
+        <div class="fx-up"><dt class="lbl">Call</dt><dd><a class="contact__big" href={`tel:${SITE.tel}`}>{SITE.phone}</a></dd></div>
+        <div class="fx-up"><dt class="lbl">Email</dt><dd><a class="contact__big" href={`mailto:${SITE.email}`}>{SITE.email}</a></dd></div>
+        <div class="fx-up"><dt class="lbl">Studio</dt><dd>{SITE.street}<br />{SITE.city}, {SITE.region} {SITE.postal}</dd></div>
+        <div class="fx-up"><dt class="lbl">Service area</dt><dd>{SITE.areas.join(', ')}</dd></div>
+      </dl>
+      <form class="cform fx-up" aria-describedby="cform-note" onsubmit="return false">
+        <p id="cform-note" class="case-note">This is a design preview, so the form is switched off. Please call or email.</p>
+        <div class="cform__row"><label>Name<input name="name" autocomplete="name" disabled /></label><label>Email<input name="email" type="email" autocomplete="email" disabled /></label></div>
+        <label>Project<textarea name="msg" rows="3" disabled></textarea></label>
+        <button class="btn" type="submit" disabled><span>Send enquiry</span></button>
+      </form>
+    </div>
+    <div class="contact__img frame fx-wipe" data-zoom><Pic img={IMG.nook} sizes="(min-width: 900px) 42vw, 92vw" eager /></div>
+  </section>
+</Base>
