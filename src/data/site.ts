@@ -22,6 +22,7 @@ const L = (slug: string, alt: string): Img => ({ slug, alt, w: 1440, h: 960, lan
 const P = (slug: string, alt: string, h = 1920): Img => ({ slug, alt, w: 1440, h });
 
 export const IMG = {
+  heroFoyer: { slug: 'hero-foyer', alt: 'Grand ivory entrance hall with a sweeping curved plaster staircase, a tiered brass and alabaster ring chandelier, a backlit honey onyx wall, fluted oak arches and a Calacatta marble floor', w: 1920, h: 1088, land: true },
   reception: L('dental-reception', 'Curved white reception desk with a glowing base, oak-fluted niches and arched black French doors at Crown Dental'),
   desk: L('dental-desk', 'Crown Dental reception seen from the side, with a sputnik chandelier above the curved desk'),
   shelves: L('dental-shelves', 'Backlit oak shelving niches behind the Crown Dental reception desk'),
