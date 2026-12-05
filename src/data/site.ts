@@ -37,7 +37,7 @@ export const IMG = {
   nursery: P('nursery', 'Seven-tier chandelier with frosted hanging petal glass in a nursery', 1800),
   powder: { slug: 'powder-vis', alt: '3D visualisation of a powder room with a black marble vanity and brass ring mirror', w: 1440, h: 1440 },
   materials: { slug: 'materials', alt: 'Maya reviewing a floor plan on a tablet beside wood, tile and fabric samples', w: 1440, h: 1080, land: true },
-  maya: { slug: 'maya', alt: 'Maya Soueileh, Principal Designer at Mai Muse Designs', w: 1024, h: 1280 },
+  maya: { slug: 'maya-o', alt: 'Maya Soueileh, Principal Designer at Mai Muse Designs', w: 1024, h: 1280 },
 } satisfies Record<string, Img>;
 
 export const PROJECTS = [
